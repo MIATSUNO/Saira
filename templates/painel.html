@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ nome_produto }} · {{ lema_produto }}</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230f1013'/%3E%3Cpath d='M16.5 8c0-2.2-2-3.3-4.5-3-3 .4-5 2-4.8 3.8.2 1.8 2.6 2.3 4.8 3 2.2.7 4.6 1.2 4.8 3 .2 1.8-1.8 3.4-4.8 3.8-2.5.3-4.5-.8-4.5-3' fill='none' stroke='%23c9a35e' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+<div id="estado-inicial" data-indice="{{ indice_resiliencia }}" style="display:none"></div>
+<div class="estrutura">
+
+  <aside class="barra-lateral">
+    <div class="marca">
+      <span class="marca-simbolo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a35e" stroke-width="2.3" stroke-linecap="round">
+          <path d="M16.5 8c0-2.2-2-3.3-4.5-3-3 .4-5 2-4.8 3.8.2 1.8 2.6 2.3 4.8 3 2.2.7 4.6 1.2 4.8 3 .2 1.8-1.8 3.4-4.8 3.8-2.5.3-4.5-.8-4.5-3"/>
+        </svg>
+      </span>
+      <div class="marca-texto">
+        <b>{{ nome_produto }}</b>
+        <small>{{ lema_produto }}</small>
+      </div>
+    </div>
+
+    <div class="rotulo-secao">Módulos</div>
+    <a class="item-navegacao ativo" href="#visao-geral">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Visão geral</span>
+    </a>
+    <a class="item-navegacao" href="#guardiao-web">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/></svg>
+      <span>Guardião Web</span>
+    </a>
+    <a class="item-navegacao" href="#guardiao-movel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10.5 18.3h3"/></svg>
+      <span>Guardião Móvel</span>
+    </a>
+    <a class="item-navegacao" href="#integridade">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3.3v4.9c0 4.7-2.9 8.3-7 9.3-4.1-1-7-4.6-7-9.3V6.3L12 3z"/><path d="M9 12.2l2 2 4-4.2"/></svg>
+      <span>Integridade</span>
+    </a>
+    <a class="item-navegacao" href="#radar-rede">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>Radar de Rede</span>
+    </a>
+    <a class="item-navegacao" href="#validacao">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3.3v4.9c0 4.7-2.9 8.3-7 9.3-4.1-1-7-4.6-7-9.3V6.3L12 3z"/><path d="M12 8v4.5l3 1.8"/></svg>
+      <span>Validação de Defesas</span>
+    </a>
+    <a class="item-navegacao" href="#catalogo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h10a2 2 0 0 1 2 2v14l-7-3-7 3V6a2 2 0 0 1 2-2z"/></svg>
+      <span>Catálogo de Ameaças</span>
+    </a>
+    <a class="item-navegacao" href="#eventos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+      <span>Eventos</span>
+    </a>
+
+    <div class="rodape-lateral">
+      <span class="pulso"><i></i>Núcleo local ativo</span>
+      <span class="organizacao-selo">v{{ versao_produto }} · Uma solução {{ organizacao }}</span>
+    </div>
+  </aside>
+
+  <main>
+    <header class="barra-superior">
+      <h1>{{ lema_produto }}</h1>
+      <span class="situacao-sistema"><i></i>Sistema operacional</span>
+    </header>
+
+    <section id="visao-geral" class="secao-destaque">
+      <div>
+        <h2 id="titulo-situacao">{{ situacao_atual }}</h2>
+        <p>{{ nome_produto }} audita a exposição de sites, inspeciona pacotes móveis antes de confiar neles, acompanha a integridade de arquivos e vigia a própria rede local — com um catálogo de {{ total_catalogado }} vetores de ataque conhecidos para consulta, dos quais {{ total_deteccao_ativa }} são verificados de forma direta pelas rotinas abaixo.</p>
+      </div>
+      <div class="medidor">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#1d1f27" stroke-width="13"/>
+          <circle id="tracado-progresso-medidor" cx="100" cy="100" r="80" fill="none" stroke="#c9a35e" stroke-width="13" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+          <text x="100" y="96" text-anchor="middle" class="numero-medidor" id="numero-medidor-svg">{{ indice_resiliencia }}</text>
+          <text x="100" y="120" text-anchor="middle" class="simbolo-medidor">de 100</text>
+        </svg>
+        <div class="medidor-legenda">Índice de resiliência</div>
+        <div class="medidor-classificacao" id="classificacao-indice">{{ classificacao_indice }}</div>
+      </div>
+    </section>
+
+    <section class="faixa-metricas">
+      <div class="metrica tom-critica"><span>Críticos</span><b id="contagem-critica">{{ contagens.critica }}</b><small>exigem ação imediata</small></div>
+      <div class="metrica tom-alta"><span>Altos</span><b id="contagem-alta">{{ contagens.alta }}</b><small>requerem atenção</small></div>
+      <div class="metrica tom-media"><span>Médios</span><b id="contagem-media">{{ contagens.media }}</b><small>revisar configuração</small></div>
+      <div class="metrica tom-baixa"><span>Baixos</span><b id="contagem-baixa">{{ contagens.baixa }}</b><small>observações menores</small></div>
+      <div class="metrica"><span>Informativos</span><b id="contagem-informativa">{{ contagens.informativa }}</b><small>contexto adicional</small></div>
+      <div class="metrica"><span>Indicadores conhecidos</span><b>{{ total_indicadores }}</b><small>base de inteligência interna</small></div>
+    </section>
+
+    <section class="painel-grafico">
+      <div class="cabecalho-secao-simples">
+        <h3>Eventos de segurança por dia</h3>
+        <span>Últimos 14 dias</span>
+      </div>
+      <canvas id="grafico-eventos"></canvas>
+    </section>
+
+    <section id="guardiao-web" class="cartao-modulo">
+      <div class="cabecalho-secao">
+        <div><h3>Guardião Web</h3></div>
+        <span class="etiqueta">Cabeçalhos · TLS · phishing</span>
+      </div>
+      <p class="texto-apoio">Audita cabeçalhos de proteção, configuração de cookies e origem cruzada, validade do certificado digital e sinais de páginas de coleta indevida de dados. Endereços internos exigem o modo laboratório.</p>
+      <div class="linha-controles">
+        <input id="campo-endereco-web" class="campo-texto" placeholder="https://seusite.com.br">
+        <label class="opcao-alternancia"><input type="checkbox" id="alternador-laboratorio">Ambiente local ou laboratório</label>
+        <button id="botao-auditoria-web" class="botao">Analisar endereço</button>
+      </div>
+      <div class="area-resultado" id="resultado-auditoria-web"></div>
+    </section>
+
+    <section id="guardiao-movel" class="cartao-modulo">
+      <div class="cabecalho-secao">
+        <div><h3>Guardião Móvel</h3></div>
+        <span class="etiqueta">Análise estática de pacotes</span>
+      </div>
+      <p class="texto-apoio">Decodifica o manifesto do aplicativo, avalia combinações de permissões compatíveis com vigilância ou controle remoto não autorizado e compara o pacote com indicadores de comprometimento conhecidos. O pacote nunca é instalado ou executado.</p>
+      <div class="zona-envio" id="zona-envio-apk">
+        <strong>Clique ou arraste um pacote .apk até aqui</strong>
+        Somente arquivos de sua autoria ou com autorização para análise
+      </div>
+      <input type="file" id="campo-arquivo-apk" accept=".apk" style="display:none">
+      <div class="linha-controles">
+        <button id="botao-auditoria-movel" class="botao">Inspecionar pacote</button>
+      </div>
+      <div class="area-resultado" id="resultado-auditoria-movel"></div>
+    </section>
+
+    <section id="integridade" class="cartao-modulo">
+      <div class="cabecalho-secao">
+        <div><h3>Integridade</h3></div>
+        <span class="etiqueta">Linha de base · SHA-256</span>
+      </div>
+      <p class="texto-apoio">Cria uma linha de base de um arquivo ou de uma pasta inteira e verifica, a qualquer momento, se algo foi alterado, adicionado ou removido desde então.</p>
+      <div class="linha-controles">
+        <input id="campo-caminho-integridade" class="campo-texto" placeholder="/caminho/para/arquivo-ou-pasta">
+        <button id="botao-criar-linha-base" class="botao secundario">Criar linha de base</button>
+        <button id="botao-verificar-linha-base" class="botao">Verificar agora</button>
+      </div>
+      <div class="area-resultado" id="resultado-integridade"></div>
+    </section>
+
+    <section id="radar-rede" class="cartao-modulo">
+      <div class="cabecalho-secao">
+        <div><h3>Radar de Rede</h3></div>
+        <span class="etiqueta">Portas em escuta neste dispositivo</span>
+      </div>
+      <p class="texto-apoio">Lista as portas que este próprio dispositivo mantém abertas e sinaliza aquelas historicamente associadas a canais de controle remoto ou acesso indevido.</p>
+      <div class="linha-controles">
+        <button id="botao-radar-rede" class="botao">Inspecionar este dispositivo</button>
+      </div>
+      <div class="area-resultado" id="resultado-radar-rede"></div>
+    </section>
+
+    <section id="validacao" class="cartao-modulo">
+      <div class="cabecalho-secao">
+        <div><h3>Validação de Defesas</h3></div>
+        <span class="etiqueta">Autoteste local · sem alvo externo</span>
+      </div>
+      <p class="texto-apoio">Executa um conjunto de verificações controladas contra alvos sintéticos criados no próprio dispositivo, para confirmar que os detectores do Guardião Web, da Integridade e do Radar de Rede continuam funcionando como esperado. Nenhum sistema de terceiros é tocado. O pacote de verificação abaixo é um arquivo de teste inofensivo, sem código executável, usado apenas para validar o Guardião Móvel — os critérios completos estão descritos no manual de validação incluído neste pacote.</p>
+      <div class="linha-controles">
+        <button id="botao-executar-validacao" class="botao">Executar autoteste</button>
+        <a class="botao secundario" href="/api/validacao/pacote-de-verificacao" download>Baixar pacote de verificação</a>
+      </div>
+      <div class="area-resultado" id="resultado-validacao"></div>
+    </section>
+
+    <section id="catalogo" class="cartao-modulo">
+      <div class="cabecalho-secao">
+        <div><h3>Catálogo de Ameaças</h3></div>
+        <span class="etiqueta" id="contador-catalogo">{{ total_catalogado }} vetores catalogados</span>
+      </div>
+      <p class="texto-apoio">Referência consolidada dos principais vetores de ataque conhecidos, com a mitigação recomendada para cada um. Saíra verifica {{ total_deteccao_ativa }} deles de forma direta e automática; os demais servem como guia de mitigação e são marcados como referência.</p>
+      <input id="campo-busca-catalogo" class="campo-texto" style="margin-top:14px" placeholder="Buscar por nome ou técnica…">
+      <div class="filtros-catalogo" id="filtros-categoria"></div>
+      <div class="cabecalho-tabela">
+        <span>Código</span><span>Ameaça</span><span>Vetor e mitigação</span><span>Gravidade</span>
+      </div>
+      <div class="tabela-catalogo"><div id="linhas-catalogo"></div></div>
+    </section>
+
+    <section id="eventos" class="cartao-modulo">
+      <div class="cabecalho-secao">
+        <div><h3>Eventos recentes</h3></div>
+        <button id="botao-atualizar-eventos" class="botao fantasma">Atualizar</button>
+      </div>
+      <div class="linha-tempo-eventos" id="lista-eventos">
+        {% for evento in eventos %}
+        <div class="evento">
+          <div class="evento-marcador"><span class="evento-ponto {{ evento.gravidade }}"></span><span class="evento-linha"></span></div>
+          <div class="evento-corpo">
+            <div class="linha-cabecalho-evento"><b>{{ evento.titulo }}</b><time>{{ evento.criado_em }}</time></div>
+            <p>{{ evento.detalhe }}</p>
+            <span class="etiqueta-categoria">{{ evento.categoria }}</span>
+          </div>
+        </div>
+        {% else %}
+        <div class="mensagem-vazia">Nenhum evento registrado ainda. Execute uma auditoria para começar.</div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <footer class="rodape">
+      <span><strong>{{ nome_produto }}</strong> — {{ lema_produto }}</span>
+      <span>Uma solução {{ organizacao }} · Construído para ambientes autorizados</span>
+    </footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='aplicativo.js') }}"></script>
+</body>
+</html>
